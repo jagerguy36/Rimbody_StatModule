@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/StatDef[defName="CarryWeight"]</xpath>
+		<value>
+			<workerClass>Maux36.Rimbody_StatModule.Rimbody_CarryWeight_StatWorker</workerClass>
+		</value>
+	</Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/StatDef[defName = "CarryBulk"]</xpath>
+		<value>
+			<workerClass>Maux36.Rimbody_StatModule.Rimbody_CarryBulk_StatWorker</workerClass>
+		</value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/StatDef[defName = "UnarmedDamage"]</xpath>
+    <value>
+      <parts>
+        <li Class="Maux36.Rimbody_StatModule.PhysiqueMuscleStrengthPart"/>
+      </parts>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/StatDef[defName = "MeleeParryChance"]/parts</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>*/StatDef[defName = "MeleeParryChance"]/parts</xpath>
+        <order>Prepend</order>
+        <value>
+        <li Class="Maux36.Rimbody_StatModule.PhysiqueMuscleStrengthPart"/>
+        </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>/Defs/StatDef[defName = "MeleeParryChance"]</xpath>
+        <order>Prepend</order>
+        <value>
+          <parts>
+            <li Class="Maux36.Rimbody_StatModule.PhysiqueMuscleStrengthPart"/>
+          </parts>
+        </value>
+    </nomatch>
+  </Operation>
+</Patch>

@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationInsert">
+    <xpath>/Defs/StatDef[defName="MeatAmount"]/parts/li[@Class="StatPart_BodySize"]</xpath>
+    <order>Append</order>
+    <value>
+      <li Class="Maux36.Rimbody_StatModule.PhysiqueCorpulentStatPart"/>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationInsert">
+    <xpath>/Defs/StatDef[defName="LeatherAmount"]/parts/li[@Class="StatPart_BodySize"]</xpath>
+    <order>Append</order>
+    <value>
+      <li Class="Maux36.Rimbody_StatModule.PhysiqueCorpulentStatPart"/>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationInsert">
+    <xpath>/Defs/StatDef[defName="Nutrition"]/parts/li[@Class="StatPart_BodySize"]</xpath>
+    <order>Append</order>
+    <value>
+      <li Class="Maux36.Rimbody_StatModule.PhysiqueCorpulentStatPart"/>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationInsert">
+    <xpath>/Defs/StatDef[defName="MaxNutrition"]/parts/li[@Class="StatPart_BodySize"]</xpath>
+    <order>Append</order>
+    <value>
+      <li Class="Maux36.Rimbody_StatModule.Physique1M1FPart"/>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/StatDef[defName="ArrestSuccessChance"]/parts</xpath>
+    <value>
+      <li Class="Maux36.Rimbody_StatModule.Physique2M1FPart"/>
+    </value>
+  </Operation>
+  
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>[SYR] Individuality (Continued)</li>
+    </mods>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>/Defs/StatDef[defName="Mass"]</xpath>
+        <value>
+          <workerClass>Maux36.Rimbody_StatModule.StatWorker_Mass</workerClass>
+        </value>
+    </nomatch>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/StatDef[defName = "MoveSpeed"]/parts</xpath>
+      <order>Prepend</order>
+      <value>
+        <li Class="Maux36.Rimbody_StatModule.PhysiqueFatHinderancePart"/>
+      </value>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/StatDef[defName = "CrawlSpeed"]/parts</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/StatDef[defName = "CrawlSpeed"]/parts</xpath>
+        <order>Prepend</order>
+        <value>
+          <li Class="Maux36.Rimbody_StatModule.PhysiqueFatHinderancePart"/>
+        </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>/Defs/StatDef[defName = "CrawlSpeed"]</xpath>
+        <order>Prepend</order>
+        <value>
+          <parts>
+            <li Class="Maux36.Rimbody_StatModule.PhysiqueFatHinderancePart"/>
+          </parts>
+        </value>
+    </nomatch>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/StatDef[defName = "MeleeDamageFactor"]/parts</xpath>
+      <value>
+        <li Class="Maux36.Rimbody_StatModule.PhysiqueMuscleStrengthPart"/>
+      </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/StatDef[defName = "ComfyTemperatureMin"]/parts</xpath>
+      <order>Prepend</order>
+      <value>
+        <li Class="Maux36.Rimbody_StatModule.PhysiqueTemperatureMinPart"/>
+      </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/StatDef[defName = "ComfyTemperatureMax"]/parts</xpath>
+      <order>Prepend</order>
+      <value>
+        <li Class="Maux36.Rimbody_StatModule.PhysiqueTemperatureMaxPart"/>
+      </value>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/StatDef[defName = "StaggerDurationFactor"]/parts</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/StatDef[defName = "StaggerDurationFactor"]/parts</xpath>
+        <order>Prepend</order>
+        <value>
+          <li Class="Maux36.Rimbody_StatModule.PhysiqueMassResistancePart"/>
+        </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>/Defs/StatDef[defName = "StaggerDurationFactor"]</xpath>
+        <value>
+          <parts>
+            <li Class="Maux36.Rimbody_StatModule.PhysiqueMassResistancePart"/>
+          </parts>
+        </value>
+    </nomatch>
+  </Operation>
+  
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/StatDef[defName = "MiningSpeed"]/parts</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/StatDef[defName = "MiningSpeed"]/parts</xpath>
+        <order>Prepend</order>
+        <value>
+          <li Class="Maux36.Rimbody_StatModule.PhysiqueMuscleStrengthPart"/>
+        </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>/Defs/StatDef[defName = "MiningSpeed"]</xpath>
+        <value>
+          <parts>
+            <li Class="Maux36.Rimbody_StatModule.PhysiqueMuscleStrengthPart"/>
+          </parts>
+        </value>
+    </nomatch>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/StatDef[defName = "SmoothingSpeed"]/parts</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/StatDef[defName = "SmoothingSpeed"]/parts</xpath>
+        <order>Prepend</order>
+        <value>
+          <li Class="Maux36.Rimbody_StatModule.PhysiqueMuscleStrengthPart"/>
+        </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>/Defs/StatDef[defName = "SmoothingSpeed"]</xpath>
+        <value>
+          <parts>
+            <li Class="Maux36.Rimbody_StatModule.PhysiqueMuscleStrengthPart"/>
+          </parts>
+        </value>
+    </nomatch>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/StatDef[defName = "PlantWorkSpeed"]/parts</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/StatDef[defName = "PlantWorkSpeed"]/parts</xpath>
+        <order>Prepend</order>
+        <value>
+          <li Class="Maux36.Rimbody_StatModule.PhysiqueMuscleStrengthPart"/>
+        </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>/Defs/StatDef[defName = "PlantWorkSpeed"]</xpath>
+        <value>
+          <parts>
+            <li Class="Maux36.Rimbody_StatModule.PhysiqueMuscleStrengthPart"/>
+          </parts>
+        </value>
+    </nomatch>
+  </Operation>
+  
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/StatDef[defName = "ConstructionSpeed"]/parts</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/StatDef[defName = "ConstructionSpeed"]/parts</xpath>
+        <order>Prepend</order>
+        <value>
+          <li Class="Maux36.Rimbody_StatModule.PhysiqueMuscleStrengthPart"/>
+        </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>/Defs/StatDef[defName = "ConstructionSpeed"]</xpath>
+        <value>
+          <parts>
+            <li Class="Maux36.Rimbody_StatModule.PhysiqueMuscleStrengthPart"/>
+          </parts>
+        </value>
+    </nomatch>
+  </Operation>
+  
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/StatDef[defName = "DeepDrillingSpeed"]/parts</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/StatDef[defName = "DeepDrillingSpeed"]/parts</xpath>
+        <order>Prepend</order>
+        <value>
+          <li Class="Maux36.Rimbody_StatModule.PhysiqueMuscleStrengthPart"/>
+        </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>/Defs/StatDef[defName = "DeepDrillingSpeed"]</xpath>
+        <value>
+          <parts>
+            <li Class="Maux36.Rimbody_StatModule.PhysiqueMuscleStrengthPart"/>
+          </parts>
+        </value>
+    </nomatch>
+  </Operation>
+  
+</Patch>
